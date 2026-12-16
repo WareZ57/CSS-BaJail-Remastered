@@ -41,7 +41,7 @@ Les positions des duels sont celles de `ba_jail_electric_razor_v6` : la DV n'est
 ```
 cstrike/
 ├── addons/sourcemod/
-│   ├── plugins/               plugins compilés (SourceMod 1.12)
+│   ├── plugins/               plugins compilés (SourceMod 1.12, chargés aussi par la 1.13 en 64 bits)
 │   ├── scripting/             sources (et include/)
 │   └── translations/
 ├── addons/stripper/maps/      modifications de la map (armurerie)
@@ -54,11 +54,23 @@ cstrike/
 
 ## Installation
 
-Prérequis : un serveur dédié Counter-Strike: Source (Linux ou Windows) avec
-[Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable),
-[SourceMod 1.12](https://www.sourcemod.net/downloads.php?branch=stable) et
-[Stripper:Source 1.2](https://www.bailopan.net/stripper/) (Metamod). Testé avec SourceMod 1.12.0.7259, Metamod:Source
-1.12.0-git1228 et Stripper:Source 1.2.2-git141.
+Le pack tourne sur le serveur dédié 32 bits de Counter-Strike: Source (Linux ou Windows) et sur le serveur 64 bits
+(`srcds_run_64`, testé sous Linux). Les plugins compilés du dépôt servent aux deux : SourceMod 1.13 les charge tels
+quels.
+
+| Serveur | Prérequis |
+|---|---|
+| 32 bits (`srcds_run`) | [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable), [SourceMod 1.12](https://www.sourcemod.net/downloads.php?branch=stable) et [Stripper:Source](https://github.com/alliedmodders/stripper-source/releases/latest) 1.2.2-git166 ou plus récent |
+| 64 bits (`srcds_run_64`) | [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable), [SourceMod 1.13](https://www.sourcemod.net/downloads.php?branch=dev) et [Stripper:Source](https://github.com/alliedmodders/stripper-source/releases/latest) 1.2.2-git166 ou plus récent |
+
+Stripper : prendre le paquet `mms1.12` (pour Metamod:Source 1.12) ; le paquet Linux contient aussi le 64 bits. Sous
+Linux, la version 1.2.2-git141 de bailopan.net ne se charge plus depuis la mise à jour de CS:S du 15 décembre 2026
+(`meta list` affiche `<ERROR>` à sa place) : sans Stripper, pas d'armurerie.
+
+Testé le 2026-12-16 sur la version 11345315 de CS:S avec Metamod:Source 1.12.0-git1231 et Stripper:Source
+1.2.2-git166 : en 32 bits avec SourceMod 1.12.0.7266, en 64 bits avec SourceMod 1.13.0.7509. En 32 bits, prendre
+SourceMod 1.12.0.7267 ou plus récent, ou laisser sa mise à jour automatique active : la mise à jour de CS:S a déplacé
+des données que SourceMod 1.12.0.7267 corrige. Le pack ne s'en sert pas, d'autres plugins si.
 
 1. **Fichiers** : copier le dossier `cstrike/` du dépôt par-dessus le dossier `cstrike/` du serveur.
 2. **Réglages** : ajouter cette ligne à la fin de `cstrike/cfg/server.cfg` :
@@ -74,7 +86,7 @@ Prérequis : un serveur dédié Counter-Strike: Source (Linux ou Windows) avec
    (`sv_downloadurl`) les rend plus rapides.
 
 Vérification : `sm plugins list` doit lister 32 plugins en plus de ceux de SourceMod, dont `*~ Plugin DV ~*`, et
-`meta list` doit montrer Stripper.
+`meta list` doit montrer Stripper chargé (`Stripper (1.2.2) by BAILOPAN`, pas `<ERROR>`).
 
 ## Commandes
 

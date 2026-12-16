@@ -2,6 +2,29 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.0.1] - 2026-12-16
+
+Mise à jour de Counter-Strike: Source du 15 décembre 2026 (version 11345315) : documentation seulement, aucun plugin,
+config ni fichier de map ne change.
+
+### Corrigé
+
+- Installation : Stripper:Source 1.2.2-git166 ou plus récent (releases GitHub d'AlliedModders, paquet `mms1.12`). La
+  version 1.2.2-git141 de bailopan.net, conseillée jusqu'ici, ne se charge plus sous Linux depuis cette mise à jour :
+  sans elle, l'armurerie disparaît.
+
+### Ajouté
+
+- Installation sur le serveur 64 bits (`srcds_run_64`) : Metamod:Source 1.12, SourceMod 1.13 et Stripper:Source
+  1.2.2-git166 ; SourceMod 1.13 charge tels quels les plugins compilés du dépôt.
+
+### Vérifié
+
+- Nouvelle version de CS:S, en 32 bits (SourceMod 1.12) et en 64 bits (SourceMod 1.13), avec des bots : les 32 plugins
+  chargés sans erreur, armurerie (armes de la map conformes à la config Stripper), skins, No Block, ouverture des
+  cellules, `sm_smite`, `sm_ratelist`, `!plainte`, dernier CT, annonce de la DV. Les menus de la DV, les cadeaux et le
+  Deagle magique ne se testent pas avec des bots.
+
 ## [1.0.0] - 2026-10-26
 
 Remaster du pack ba_jail de 2012 pour SourceMod 1.12.
