@@ -1,5 +1,7 @@
 # CSS-BaJail-Remastered
 
+> **Installation** : avec Metamod:Source 1.12, SourceMod (1.12 en 32 bits, 1.13 en 64 bits) et Stripper:Source 1.2.2-git166 ou plus récent déjà sur le serveur, décompresser le zip de la [dernière release](https://github.com/WareZ57/CSS-BaJail-Remastered/releases/latest) dans `cstrike/` et redémarrer ([détails](#installation)).
+
 Le pack **ba_jail** d'un serveur Counter-Strike: Source de 2012 : la map `ba_jail_electric_razor_v6`, ses skins, ses
 sons et les plugins de la communauté de l'époque. Tout a été audité ligne par ligne, corrigé et porté pour
 SourceMod 1.12. Même démarche que [CSS-RP-Remastered](https://github.com/WareZ57/CSS-RP-Remastered).
@@ -45,7 +47,8 @@ cstrike/
 │   ├── scripting/             sources (et include/)
 │   └── translations/
 ├── addons/stripper/maps/      modifications de la map (armurerie)
-├── cfg/jailbreak_server.cfg   réglages de partie
+├── cfg/jailbreak_server.cfg   réglages de partie, appliqués par jailbreak_server.smx à chaque map
+├── cfg/mapcycle_jailbreak.txt cycle des maps (la seule map du pack)
 ├── cfg/sourcemod/             réglages des plugins
 ├── maps/                      ba_jail_electric_razor_v6 (.bsp et .nav)
 ├── materials/ models/         skins gardien et prisonnier
@@ -67,26 +70,28 @@ Stripper : prendre le paquet `mms1.12` (pour Metamod:Source 1.12) ; le paquet Li
 Linux, la version 1.2.2-git141 de bailopan.net ne se charge plus depuis la mise à jour de CS:S du 15 décembre 2026
 (`meta list` affiche `<ERROR>` à sa place) : sans Stripper, pas d'armurerie.
 
-Testé le 2026-12-16 sur la version 11345315 de CS:S avec Metamod:Source 1.12.0-git1231 et Stripper:Source
-1.2.2-git166 : en 32 bits avec SourceMod 1.12.0.7266, en 64 bits avec SourceMod 1.13.0.7509. En 32 bits, prendre
+Testé le 2026-12-16 sur la version 11345315 de CS:S, sur un serveur neuf où seul le zip de la release a été
+décompressé après Metamod:Source 1.12.0-git1231, SourceMod et Stripper:Source 1.2.2-git166 : en 32 bits avec SourceMod 1.12.0.7266, en 64 bits avec SourceMod 1.13.0.7509. En 32 bits, prendre
 SourceMod 1.12.0.7267 ou plus récent, ou laisser sa mise à jour automatique active : la mise à jour de CS:S a déplacé
 des données que SourceMod 1.12.0.7267 corrige. Le pack ne s'en sert pas, d'autres plugins si.
 
-1. **Fichiers** : copier le dossier `cstrike/` du dépôt par-dessus le dossier `cstrike/` du serveur.
-2. **Réglages** : ajouter cette ligne à la fin de `cstrike/cfg/server.cfg` :
-   ```
-   exec jailbreak_server.cfg
-   ```
-3. **Map** : démarrer sur `ba_jail_electric_razor_v6` (`+map ba_jail_electric_razor_v6`) et la mettre seule dans
-   `cstrike/cfg/mapcycle.txt`.
-4. **Pays** (facultatif) : déposer une base GeoIP au format `.mmdb` dans `cstrike/addons/sourcemod/configs/geoip/`, par
-   exemple [DB-IP Lite Country](https://db-ip.com/db/download/ip-to-country-lite) (gratuite). Sans elle, le filtre de
-   pays laisse entrer tout le monde et les connexions sont annoncées sans pays.
-5. **Téléchargements** : la map (4 Mo), les skins et les sons passent par le serveur de jeu ; un FastDL
-   (`sv_downloadurl`) les rend plus rapides.
+1. **Décompresser** le zip de la [dernière release](https://github.com/WareZ57/CSS-BaJail-Remastered/releases/latest)
+   (le même en 32 et en 64 bits) dans le dossier `cstrike/` du serveur. Il contient `addons/`, `cfg/`, `maps/`,
+   `materials/`, `models/` et `sound/`.
+2. **Redémarrer** le serveur sur la map du pack : `+map ba_jail_electric_razor_v6` dans la ligne de démarrage.
 
-Vérification : `sm plugins list` doit lister 32 plugins en plus de ceux de SourceMod, dont `*~ Plugin DV ~*`, et
-`meta list` doit montrer Stripper chargé (`Stripper (1.2.2) by BAILOPAN`, pas `<ERROR>`).
+Rien à compiler, à renommer ni à éditer :
+- **Réglages de partie** : `jailbreak_server.smx` exécute `cfg/jailbreak_server.cfg` à chaque map
+  (`sm_jailbreak_server_cfg 0` dans `cfg/sourcemod/jailbreak_server.cfg` pour l'en empêcher) ; ce fichier fait aussi
+  tourner le serveur sur la seule map du pack (`cfg/mapcycle_jailbreak.txt`).
+- **Pays** (facultatif) : déposer une base GeoIP au format `.mmdb` dans `addons/sourcemod/configs/geoip/`, par exemple
+  [DB-IP Lite Country](https://db-ip.com/db/download/ip-to-country-lite) (gratuite). Sans elle, le filtre de pays
+  laisse entrer tout le monde et les connexions sont annoncées sans pays.
+- **Téléchargements** : la map (4 Mo), les skins et les sons passent par le serveur de jeu ; un FastDL
+  (`sv_downloadurl`) les rend plus rapides.
+
+Vérification : `sm plugins list` doit lister 33 plugins en plus de ceux de SourceMod, dont `*~ Plugin DV ~*` et
+`BaJail server config`, et `meta list` doit montrer Stripper chargé (`Stripper (1.2.2) by BAILOPAN`, pas `<ERROR>`).
 
 ## Commandes
 
@@ -121,7 +126,7 @@ plaintes arrivent aux admins qui ont le droit `f`, ou root.
 
 | Fichier | Contenu |
 |---|---|
-| `cfg/jailbreak_server.cfg` | tir allié, équilibrage, voix ; ratio 2:1 (`sm_trc_*`) ; Deagle magique (`sm_evildeagle_*`) |
+| `cfg/jailbreak_server.cfg` | tir allié, équilibrage, voix ; ratio 2:1 (`sm_trc_*`) ; Deagle magique (`sm_evildeagle_*`) ; cycle des maps. Exécuté à chaque map par `jailbreak_server.smx` |
 | `cfg/sourcemod/dv.cfg` | sons de la DV (`sm_dv_son_*`), créé au premier démarrage |
 | `cfg/sourcemod/sm_dernier_ct.cfg` | annonce, son et espion du dernier CT |
 | `cfg/sourcemod/plugin_gift.cfg` | cadeaux : pour qui, probabilités, nombre par map |

@@ -2,6 +2,27 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.0.2] - 2026-12-16
+
+Installation par simple décompression : le zip de la release se décompresse dans `cstrike/`, on redémarre, et le pack
+marche, sans rien compiler, renommer ni éditer (prérequis : Metamod:Source, SourceMod et Stripper:Source).
+
+### Ajouté
+
+- Zip de la release, le même en 32 et en 64 bits, à poser tel quel dans `cstrike/` (`addons/`, `cfg/`, `maps/`,
+  `materials/`, `models/`, `sound/`).
+- Plugin `jailbreak_server.smx` : exécute `cfg/jailbreak_server.cfg` à chaque map (cvar `sm_jailbreak_server_cfg`,
+  1 par défaut) : plus de ligne à ajouter dans `server.cfg`.
+- `cfg/mapcycle_jailbreak.txt`, choisi par `cfg/jailbreak_server.cfg` : le serveur reste sur la map du pack sans
+  éditer `mapcycle.txt`.
+
+### Vérifié
+
+- Sur un serveur neuf (version 11345315 de CS:S, Metamod:Source, SourceMod et Stripper:Source 1.2.2-git166 seuls), zip
+  de la release tel que téléchargé décompressé dans `cstrike/` puis redémarrage, en 32 bits (SourceMod 1.12) et en
+  64 bits (SourceMod 1.13) : Stripper et les 33 plugins chargés sans erreur, réglages et cycle des maps appliqués,
+  armurerie conforme, partie de bots.
+
 ## [1.0.1] - 2026-12-16
 
 Mise à jour de Counter-Strike: Source du 15 décembre 2026 (version 11345315) : documentation seulement, aucun plugin,
