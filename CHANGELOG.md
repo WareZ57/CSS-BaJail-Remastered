@@ -10,8 +10,8 @@ config ni fichier de map ne change.
 ### Corrigé
 
 - Installation : Stripper:Source 1.2.2-git166 ou plus récent (releases GitHub d'AlliedModders, paquet `mms1.12`). La
-  version 1.2.2-git141 de bailopan.net, conseillée jusqu'ici, ne se charge plus sous Linux depuis cette mise à jour :
-  sans elle, l'armurerie disparaît.
+  version 1.2.2-git141 de bailopan.net, conseillée jusqu'ici, ne se charge plus sous Linux depuis cette mise à jour, et
+  sans Stripper l'armurerie disparaît.
 
 ### Ajouté
 
